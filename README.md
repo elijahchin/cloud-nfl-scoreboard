@@ -1,2 +1,1 @@
-# cloud-nfl-scoreboard
-live score for nfl games
+A containerized cloud-deployed NFL live scoreboard with automated CI/CD
