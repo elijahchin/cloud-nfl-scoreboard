@@ -1,5 +1,10 @@
+//importing the express web framework for tools to be able to listen for http req like GET(reading),POST(creating new),PUT(replacing) and DELETE 
 const express = require('express');
+
+//instantiating the express framwork in a variable called app
 const app = express();
+
+//defining the port number the server will be listening from when recieving req from the browser and the frontend
 const PORT = process.env.PORT || 3000;
 
 // Endpoint for our American Football Live Scoreboard
