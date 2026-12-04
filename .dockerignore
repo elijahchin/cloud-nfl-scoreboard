@@ -1,0 +1,4 @@
+#skips and ignores everything below (do not pack)
+
+node_modules
+.git
