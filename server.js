@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 app.get('/api/games', (req, res) => {
   res.json({
     game: "Chiefs vs 49ers",
-    quarter: "3rd",
+    quarter: "4th",
     clock: "4:15",
     score: {
       home: 24,
