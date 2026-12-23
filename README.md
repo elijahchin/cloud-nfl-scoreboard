@@ -39,10 +39,7 @@ The server is set so that SSH in is limited to one IP only (me/admin) and also r
 After stopping and starting the server, I realized that my app never came back automatically so I added a restart policy that restarts the container after a server crash or reboot. The "unless-stopped" policy will keep bringing the container back unless I intentionally stop it. I tested this by installing security patches/updates and rebooting the server, and the app came back on its own.
 ## Problems I Solved
 ### Port conflict
-[What happened → how you debugged it → the fix]
-
-### App didn't restart after the server rebooted
-[What happened → the fix → how you tested it]
+When I containerized this app on port 3000 I was getting an err_connection_refused and err_connection_reset, I troubleshot this by running curl in which returned my data, I ran "docker ps" to see if the container was running with its port mapped. After ruling those things out, I used CMD to check which ports on my computer were being used, and PostgreSQL was the culprit since it was also running on port 3000.
 
 ## Run It Locally
 ```bash
@@ -51,4 +48,4 @@ docker run -d -p 8080:3000 elijahchin/nfl-scoreboard:latest
 Then open http://localhost:8080/api/games
 
 ## What I'd Improve Next
-- [3–5 ideas: e.g., HTTPS, live NFL data, a frontend page, Terraform, monitoring, AWS Systems Manager]
+- HTTPS, live NFL data, a frontend page, Terraform, monitoring, AWS Systems Manager
