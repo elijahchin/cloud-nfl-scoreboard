@@ -4,8 +4,6 @@ A containerized cloud-deployed NFL live scoreboard with automated CI/CD
 
 A containerized NFL scoreboard API deployed on AWS EC2 with a fully automated CI/CD pipeline. It currently serves mock game data, with live data in progress.
 
-**Live:** http://18.227.19.23/api/games
-
 ## Architecture
 
 ```mermaid
