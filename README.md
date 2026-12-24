@@ -26,10 +26,8 @@ flowchart LR
 The Dockerfile packages the entire app into an image which allows the app to be ran on any machine that has Docker. package.json is copied before the code because of Docker's layer caching so each time I change code, the dependencies and packages dont have to be changed. A .dockerignore file is used to ensure that large packages and dependencies don't get copied into the image.
 
 ### CI: GitHub Actions
-[What happens on every push, and why the Docker Hub token is stored in GitHub Secrets]
 On each push, Github Actions builds a new Docker image and pushes it to Docker Hub, tagged with the 'commitID' and as the 'latest' so every version is traceable. Github Actions is able to push the newly built image through a Docker Hub token stored in GitHub Secrets which is encrypted and keeps it seperate from public repos.
 ### CD: Automatic deployment
-[How the cron script decides when to redeploy, and why you chose pull-based instead of SSH from GitHub]
 For CD, I have cron running a bash script deploy.sh on an EC2 Ubuntu server every 2 minutes, with instructions of what to do. The new image is then pulled and the script checks the image ID to tell if anything changed. It then removes the old container for a new one if the image ID is different (docker rm/docker run),throws away the old image for disk space (docker image prune), applies a restart policy for crashes and reboots (--restart unless-stopped), and logs a record of every check in deploy.log. I chose this pull-based approach so GitHub never needs SSH access to the server.
 ### Security
 The server is set so that SSH in is limited to one IP only (me/admin) and also requires a key file(.pem) that is stored on my computer. SSH refuses private keys that others can read, so I used chmod400 to make the key readable only by me. HTTP (port 80) is open to the public so everyone can access the site.
